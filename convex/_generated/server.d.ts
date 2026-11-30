@@ -32,6 +32,7 @@ type Env = {
   readonly CONVEX_SITE_URL: string;
   readonly ALGOLIA_API_KEY: string;
   readonly SEARCH_INDEXER_SECRET: string;
+  readonly VERCEL_WEBHOOK_SECRET: string | undefined;
 };
 
 /**
