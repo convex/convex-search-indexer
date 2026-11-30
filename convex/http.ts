@@ -1,5 +1,5 @@
 import { httpRouter } from "convex/server";
-import { httpAction } from "./_generated/server";
+import { env, httpAction } from "./_generated/server";
 import { internal } from "./_generated/api";
 
 type NetlifyDeployWebhookPayload = {
@@ -17,7 +17,7 @@ const indexStack = httpAction(async ({ runAction }, request) => {
       status: 403,
     });
   }
-  if (secret !== process.env.SEARCH_INDEXER_SECRET) {
+  if (secret !== env.SEARCH_INDEXER_SECRET) {
     console.error(
       "Index webhook called with incorrect x-indexer-secret header",
     );
