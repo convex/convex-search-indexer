@@ -1,7 +1,7 @@
 "use node";
 import got from "got";
 import Sitemapper from "sitemapper";
-import { action, internalAction } from "./_generated/server";
+import { action, env, internalAction } from "./_generated/server";
 import * as cheerio from "cheerio";
 import { ConcurrencyLimiter, getAlgolia } from "./common";
 import { htmlToText } from "html-to-text";
@@ -147,7 +147,7 @@ async function syncDocsIndex(url?: string) {
 
 function validateSecretString(secret?: string): boolean {
   return (
-    typeof secret === "string" && secret === process.env.SEARCH_INDEXER_SECRET
+    typeof secret === "string" && secret === env.SEARCH_INDEXER_SECRET
   );
 }
 
@@ -156,7 +156,7 @@ function validateJwt(inputJwt?: string): boolean {
     return false;
   }
   try {
-    jwt.verify(inputJwt, process.env.SEARCH_INDEXER_SECRET!, {
+    jwt.verify(inputJwt, env.SEARCH_INDEXER_SECRET, {
       issuer: "netlify",
     });
   } catch (error) {

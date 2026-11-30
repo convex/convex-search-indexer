@@ -1,5 +1,6 @@
 "use node";
 import algoliasearch from "algoliasearch";
+import { env } from "./_generated/server";
 
 export const ALGOLIA_APP_ID = "1KIE511890";
 
@@ -36,5 +37,5 @@ export class ConcurrencyLimiter<T> {
 }
 
 export function getAlgolia() {
-  return algoliasearch(ALGOLIA_APP_ID, process.env.ALGOLIA_API_KEY!);
+  return algoliasearch(ALGOLIA_APP_ID, env.ALGOLIA_API_KEY);
 }
