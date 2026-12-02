@@ -19,7 +19,6 @@
     "got": "=11.8.6",
     "groq": "^3.5.0",
     "html-to-text": "^9.0.4",
-    "jsonwebtoken": "^9.0.0",
     "lodash": "^4.17.21",
     "markdown-to-txt": "^2.0.1",
     "sitemapper": "^3.1.8",
@@ -27,7 +26,6 @@
     "undici": "^5.20.0"
   },
   "devDependencies": {
-    "@types/jsonwebtoken": "^9.0.1",
     "@types/marked": "^4.0.8",
     "@types/node": "18.14.0",
     "prettier": "2.8.4",
