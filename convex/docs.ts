@@ -5,9 +5,7 @@ import { action, env, internalAction } from "./_generated/server";
 import * as cheerio from "cheerio";
 import { ConcurrencyLimiter, getAlgolia } from "./common";
 import { htmlToText } from "html-to-text";
-import jwt from "jsonwebtoken";
-import { api, internal } from "./_generated/api";
-import { v } from "convex/values";
+import { api } from "./_generated/api";
 
 // TODO -- simple for now, maybe make contents structurally richer eventually
 type AlgoliaDocsDocument = {
@@ -151,45 +149,6 @@ function validateSecretString(secret?: string): boolean {
   );
 }
 
-function validateJwt(inputJwt?: string): boolean {
-  if (typeof inputJwt !== "string") {
-    return false;
-  }
-  try {
-    jwt.verify(inputJwt, env.SEARCH_INDEXER_SECRET, {
-      issuer: "netlify",
-    });
-  } catch (error) {
-    // Some sort of auth error with the JWT.
-    console.error(error);
-    return false;
-  }
-  return true;
-}
-
-export const validateAndIndex = internalAction({
-  args: {
-    jwt: v.optional(v.string()),
-    async: v.optional(v.boolean()),
-  },
-  handler: async ({ runAction }, { jwt, async }): Promise<boolean> => {
-    if (!validateJwt(jwt)) {
-      console.error("Unauthorized -- JWT validation failed");
-      return false;
-    }
-    await runAction(internal.docs.index, { async });
-    return true;
-  },
+export const index = internalAction(async () => {
+  await syncDocsIndex();
 });
-
-export const index = internalAction(
-  async ({ scheduler }, { async }: { async?: boolean }) => {
-    const isAsync = async ?? false;
-    if (isAsync) {
-      // To not e.g. block netlify.
-      await scheduler.runAfter(0, internal.docs.index, {});
-    } else {
-      await syncDocsIndex();
-    }
-  }
-);
